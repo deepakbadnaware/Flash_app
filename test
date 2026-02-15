@@ -1,0 +1,5 @@
+#/bin/bash
+
+docker run -d --name backend_container --network my_net -e MYSQL_HOST=mysql_container -e MYSQL_USER=admin -e MYSQL_PASSWORD=admin -e MYSQL_DB=db -p 5000:5000 my-app  
+
+docker run -d --name mysql_container --network my_net -p 3306:3306 -e MYSQL_ROOT_PASSWORD=admin -e MYSQL_DATABASE=db -e MYSQL_USER=admin -e MYSQL_PASSWORD=admin mysql:8
